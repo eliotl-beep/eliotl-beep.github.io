@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>Think tank - how the skill works | Webprofits</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAkFBMVEUAAADrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRke0ZpdwAAAAL3RSTlMA9QXrUqBE+ttIPhjw4MaOhHTZwrdfOB0NCaWafU4xp2pmLdG+spN4WhPkqiXIb6MDSYwAAAHXSURBVFjD7ZTdcuIwDIUPOOQfEkJIwz+ULoW2u37/t1vHimVgdrxJLzv5LhifwZEl+cgYGBj4Wewui2kqijLzanyDYyiZdBKjJ/WbfKTsF2LFx1sOJ8/3fe+0zXww+wrMLcuPXhx7x/wdG/5sujnu4ui0HklLBkMiZcSikgy4+CVvncgWEa1gmEu5ZjGuZrRjESOgVZHAYiJsYQnVGbAkesMvtdpSJDrK7ta8g3ltdGT1qjk4pNxm58Ucj/htgmCyRq+fAjquq6AILzCIRo7GrE9K/nZc7vKpCRHpHQylUr4jwHhEN2v0p5a2hpv+04Gxx76NF5AcmV7nSizh4ou+mHBFhGcTFHBDTgnGRpQ6iU8bcA43ntRcW9d81OHdPRS0ciN0gLfWxgccqAZjkxz/I7dWKJoPd2xeLNTiBgfsdjppTwmnuikr4IW766Y0Vsho/9rUsGGPuuChf4XQpuMaavVbogtTGkmVcWrdGWCpo3ZhrgOEygSXu2fiqt7QGTpRB7Kl4okifHSCX6YPNjBRoCP7p6f1wBPRlTPP5H0NAp25UhtZp1r/QTe46u1jU0bowUUqvlhGZO7OkO3PTyNaow8z83JwDRv0IhYigaUS0wQDAwMD/+QvePNkiMkkdeEAAAAASUVORK5CYII="/>
+<link rel="stylesheet" href="wp-brand.css"/>
+<style>
+  .canvas{max-width:880px}
+
+  /* stage band: dashed container with eyebrow label, reuses .sub look */
+  .stage{
+    border:1px dashed var(--border-med); border-radius:var(--card-radius);
+    padding:14px 18px 18px; background:var(--bg-alt); margin:0;
+  }
+  .stage .lbl{
+    display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+    font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--wp); margin:2px 0 12px;
+  }
+  .stage .lbl .mode{
+    font-weight:600; letter-spacing:0.04em; color:var(--text-muted);
+    background:var(--bg-card); border:1px solid var(--border); border-radius:var(--r-full);
+    padding:2px 10px; font-size:10px;
+  }
+  .stage .why{
+    margin-top:12px; font-size:12.5px; font-style:italic; color:var(--text-secondary);
+    line-height:1.55; padding-left:12px; border-left:3px solid var(--wp);
+  }
+  .stage .why strong{font-style:normal}
+
+  /* single full-width process node */
+  .solo{max-width:none; flex:1 1 100%}
+
+  /* decision diamond (brand amber, per decision-node convention) */
+  .decision-wrap{display:flex; justify-content:center; padding:6px 0 2px; position:relative}
+  .decision{
+    width:150px; height:76px; position:relative; display:flex; align-items:center; justify-content:center;
+  }
+  .decision::before{
+    content:""; position:absolute; inset:10px 22px;
+    background:#fff; border:2px solid var(--amber); transform:rotate(45deg) scale(1.18);
+    border-radius:6px;
+  }
+  .decision span{
+    position:relative; font-size:12px; font-weight:700; color:var(--amber);
+    text-transform:uppercase; letter-spacing:0.06em;
+  }
+
+  /* loop zone: relative container so the kill-loop rail can hug its right edge */
+  .loop-zone{position:relative; display:flex; flex-direction:column; gap:0}
+  .loop-rail{
+    position:absolute; right:-26px; top:30px; bottom:46px; width:26px;
+    border-top:2px dashed var(--wp); border-right:2px dashed var(--wp); border-bottom:2px dashed var(--wp);
+    border-radius:0 12px 12px 0; pointer-events:none;
+  }
+  .loop-rail::after{ /* arrowhead pointing back into stage 1 */
+    content:""; position:absolute; left:-7px; top:-5px;
+    border:5px solid transparent; border-right:8px solid var(--wp);
+  }
+  .loop-tag{
+    position:absolute; right:-46px; top:50%; transform:translateY(-50%) rotate(90deg); transform-origin:center;
+    font-size:10px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--wp); white-space:nowrap;
+  }
+  .branch-labels{
+    display:flex; justify-content:center; gap:26px; padding:2px 0 6px;
+    font-size:11px; font-weight:600;
+  }
+  .branch-labels .yes{color:var(--green)}
+  .branch-labels .no{color:var(--wp)}
+
+  /* terminal node (start/end convention -> brand: ink band) */
+  .terminal{
+    background:var(--text-primary); color:#fff; border-radius:var(--r-full);
+    padding:13px 26px; text-align:center; font-weight:700; font-size:14px;
+    max-width:520px; margin:0 auto;
+  }
+  .terminal .sub-line{display:block; font-weight:500; font-size:12px; color:rgba(255,255,255,0.65); margin-top:3px}
+
+  /* integrate node: red lead-step solo card */
+  .row .card.orch.solo{max-width:560px}
+
+  /* why-principles grid */
+  .principles{display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:14px; margin-top:14px}
+  .principle{
+    background:var(--bg-card); border:1px solid var(--border); border-top:3px solid var(--wp);
+    border-radius:var(--card-radius); padding:15px 17px;
+  }
+  .principle .t{font-weight:800; font-size:13.5px; color:var(--text-primary)}
+  .principle .d{font-size:12.5px; color:var(--text-secondary); margin-top:5px; line-height:1.55}
+
+  .meta-strip{
+    display:flex; flex-wrap:wrap; gap:10px; margin:4px 0 22px; font-size:12px;
+  }
+  .meta-strip .pill{
+    background:var(--wp-bg); color:var(--wp); font-weight:700; font-size:11px;
+    border-radius:var(--r-full); padding:3px 12px;
+  }
+  .meta-strip .pill.quiet{background:var(--bg-alt); color:var(--text-secondary); border:1px solid var(--border)}
+
+  @media (max-width:920px){
+    .loop-rail,.loop-tag{display:none}
+    .loop-note-mobile{display:block !important}
+  }
+  .loop-note-mobile{display:none}
+</style>
+</head>
+<body>
+<nav class="wp-nav">
+  <a href="index.html"><img class="nav-logo" src="wp-logo-dark.svg" alt="Webprofits"/></a>
+  <span class="nav-right">Skill explainer</span>
+</nav>
+
+<header class="wp-head">
+  <span class="eyebrow">Skill explainer - /think-tank</span>
+  <h1>Think tank - one question, 7 thinking models, one verified answer</h1>
+  <div class="lead">A staged dialectic that runs a hard question through all 7 thinking skills - each placed where its methodology is strongest. Generative lenses create, testing lenses deepen, eliminative lenses attack, and council integrates. <strong>A conclusion that hasn't survived an attack round is a draft, not a conclusion</strong> - so the pipeline loops until the position survives.</div>
+</header>
+
+<div class="canvas">
+  <div class="meta-strip">
+    <span class="pill">9-13 sub-agents per run</span>
+    <span class="pill quiet">--fast mode: flat fan-out, ~8 agents</span>
+    <span class="pill quiet">use for: strategy, direction, big bets, hard-to-reverse decisions</span>
+  </div>
+
+  <!-- FRAME -->
+  <div class="row">
+    <div class="card solo">
+      <div class="nm">Frame <span style="font-weight:500;color:var(--text-muted)">(inline - no agent)</span></div>
+      <div class="ds">Sharpen the question and build a <strong>neutral context pack</strong> - constraints, success criteria, background. Sub-agents start with clean contexts, so this is the cheapest quality lever in the pipeline: garbage in = 7&times; garbage out. The pack frames the problem but must never smuggle in a preferred answer.</div>
+    </div>
+  </div>
+  <div class="arrow">&darr;</div>
+
+  <!-- LOOP ZONE: stages 1-3 + decision -->
+  <div class="loop-zone">
+    <div class="loop-rail"></div>
+    <span class="loop-tag">killed &rarr; regenerate with attack findings (max 2 cycles)</span>
+
+    <!-- STAGE 1 -->
+    <div class="stage">
+      <div class="lbl">Stage 1 &middot; Diverge <span class="mode">parallel &middot; independent</span></div>
+      <div class="row">
+        <div class="card">
+          <div class="nm">creative</div>
+          <div class="ds">Expand the option space - 10+ ideas across contrarian, analogy, constraint-flip and extreme angles. Volume first, judgment later.</div>
+        </div>
+        <div class="card">
+          <div class="nm">first-principles</div>
+          <div class="ds">Strip every assumption, identify the base truths, rebuild the answer from zero as if convention didn't exist.</div>
+        </div>
+      </div>
+      <div class="why"><strong>Why here:</strong> generative lenses run blind and parallel - neither sees the other, so independence prevents anchoring exactly where it does the most damage.</div>
+    </div>
+    <div class="arrow">&darr; <span>candidate positions</span></div>
+
+    <!-- STAGE 2 -->
+    <div class="stage">
+      <div class="lbl">Stage 2 &middot; Test <span class="mode">parallel &middot; sees the candidates</span></div>
+      <div class="row">
+        <div class="card">
+          <div class="nm">science</div>
+          <div class="ds">Turns the candidates into falsifiable claims and tests them against evidence - supported, refuted, or untestable-now.</div>
+        </div>
+        <div class="card">
+          <div class="nm">iterative-depth</div>
+          <div class="ds">Multi-lens deepening of the leading answers - financial, operational, competitive, temporal - mapping agreements and conflicts.</div>
+        </div>
+      </div>
+      <div class="why"><strong>Why here:</strong> testing lenses need something to test. They deepen the strong candidates and expose the weak ones before anything reaches the attackers.</div>
+    </div>
+    <div class="arrow">&darr; <span>leading position + evidence</span></div>
+
+    <!-- STAGE 3 -->
+    <div class="stage">
+      <div class="lbl">Stage 3 &middot; Attack <span class="mode">parallel &middot; eliminative</span></div>
+      <div class="row">
+        <div class="card">
+          <div class="nm">red-team</div>
+          <div class="ds">Genuinely adversarial - competitor, sceptic, client, pessimist. Verdict: <strong>Go / Go with fixes / Rethink</strong>.</div>
+        </div>
+        <div class="card">
+          <div class="nm">threat-model</div>
+          <div class="ds">Projects the position across 30-day to 12-month horizons. Score: <strong>Strengthens / Neutral / Weakens / Breaks</strong>.</div>
+        </div>
+      </div>
+      <div class="why"><strong>Why here:</strong> eliminative lenses attack thin air poorly and concrete positions well. Pointed at an open question they produce generic caution - pointed at a position they find the real flaws. Never move them earlier.</div>
+    </div>
+    <div class="arrow">&darr;</div>
+
+    <!-- DECISION -->
+    <div class="decision-wrap">
+      <div class="decision"><span>Survives?</span></div>
+    </div>
+    <div class="branch-labels">
+      <span class="yes">yes &darr; integrate</span>
+      <span class="no">no &rarr; fatal flaws become constraints, back to diverge</span>
+    </div>
+    <div class="note loop-note-mobile">&#8634; If the position is killed, the attack findings feed back into stage 1 as constraints and the pipeline regenerates - max 2 cycles, then it proceeds with weaknesses disclosed.</div>
+  </div>
+
+  <div class="arrow">&darr;</div>
+
+  <!-- STAGE 4 -->
+  <div class="phase">Stage 4 &middot; Integrate</div>
+  <div class="row">
+    <div class="card orch solo">
+      <div class="nm">council</div>
+      <div class="ds">A structured debate where the seats are the <strong>actual outputs of the other six lenses</strong> - argued genuinely, cross-examined where they conflict, weighted by each lens's self-reported relevance score. Commits to a conclusion: convergences, tensions + how they resolved, the dissent, and what must be true.</div>
+    </div>
+  </div>
+  <div class="note">Why council and not a generic synthesizer: council <em>is</em> a debate mechanism - integration is what it's for. Using it as just another parallel voice would waste the best synthesis engine in the set.</div>
+  <div class="arrow">&darr;</div>
+
+  <!-- VERIFY -->
+  <div class="row">
+    <div class="card solo" style="border-top-color:var(--amber)">
+      <div class="nm">Verify <span style="font-weight:500;color:var(--text-muted)">(fresh adversary, no stake in the conclusion)</span></div>
+      <div class="ds">Checks the synthesis is <strong>faithful</strong> to the lens outputs: did it bury a serious dissent? Claim more confidence than the inputs support? Misrepresent a lens? Defaults to faithful - it exists to catch real problems, not manufacture objections. One revision max.</div>
+    </div>
+  </div>
+  <div class="arrow">&darr;</div>
+
+  <!-- END -->
+  <div class="terminal">
+    Conclusion + confidence + dissent + surviving weaknesses
+    <span class="sub-line">full per-lens transcripts kept on disk - thinking/{date}-{slug}/</span>
+  </div>
+
+  <!-- WHY SECTION -->
+  <div class="phase" style="margin-top:44px">Why it's built this way</div>
+  <div class="principles">
+    <div class="principle">
+      <div class="t">The exit condition is survival, not completion</div>
+      <div class="d">"Synthesizer finished" is not done. "Position survived attack" is done. A flat fan-out can never tell the difference - this pipeline can.</div>
+    </div>
+    <div class="principle">
+      <div class="t">Independence where it matters, collision where it pays</div>
+      <div class="d">Generation runs blind to prevent anchoring. Attacks feed back into regeneration. Council adjudicates real tensions. The collision between models is where combined thinking earns its cost.</div>
+    </div>
+    <div class="principle">
+      <div class="t">Every lens runs, honesty decides the weight</div>
+      <div class="d">Each lens self-rates relevance 1-10. Threat-model on a naming question dutifully runs - and reports it barely applied, so it can't drag the conclusion toward noise.</div>
+    </div>
+    <div class="principle">
+      <div class="t">The dissent ships with the answer</div>
+      <div class="d">The synthesis must state the strongest case against its own conclusion and what evidence would change it. Surviving weaknesses are disclosed, never smoothed over.</div>
+    </div>
+    <div class="principle">
+      <div class="t">Deterministic orchestration</div>
+      <div class="d">The staging, survival loop and verification gate are pinned in a workflow script - every run takes the same shape. The thinking varies; the harness doesn't.</div>
+    </div>
+    <div class="principle">
+      <div class="t">The expensive part is kept</div>
+      <div class="d">Per-lens reasoning costs the most and is thrown away by default. Here every lens writes its full transcript to disk - if a take surprises you, you can read exactly how it got there.</div>
+    </div>
+  </div>
+
+  <div class="note" style="margin-top:26px">Trigger with <strong>/think-tank {question}</strong> &middot; add <strong>--fast</strong> for the flat fan-out variant (no staging, no loop) on lower-stakes questions.</div>
+</div>
+
+<footer class="wp-foot">
+  <div class="foot-inner">
+    <img class="footer-logo" src="wp-logo-white.svg" alt="Webprofits"/>
+    <p class="tagline">"We believe there's always a smarter, faster + better way of doing things"</p>
+    <p class="foot-note">The 7 thinking skills (<code>creative</code>, <code>first-principles</code>, <code>science</code>, <code>iterative-depth</code>, <code>red-team</code>, <code>threat-model</code>, <code>council</code>) each work standalone - <code>think-tank</code> is the orchestrator that runs them as one staged dialectic via a deterministic Claude Code workflow.</p>
+  </div>
+</footer>
+</body>
+</html>
