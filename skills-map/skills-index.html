@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>Skills — Category Map | Webprofits</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAkFBMVEUAAADrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRke0ZpdwAAAAL3RSTlMA9QXrUqBE+ttIPhjw4MaOhHTZwrdfOB0NCaWafU4xp2pmLdG+spN4WhPkqiXIb6MDSYwAAAHXSURBVFjD7ZTdcuIwDIUPOOQfEkJIwz+ULoW2u37/t1vHimVgdrxJLzv5LhifwZEl+cgYGBj4Wewui2kqijLzanyDYyiZdBKjJ/WbfKTsF2LFx1sOJ8/3fe+0zXww+wrMLcuPXhx7x/wdG/5sujnu4ui0HklLBkMiZcSikgy4+CVvncgWEa1gmEu5ZjGuZrRjESOgVZHAYiJsYQnVGbAkesMvtdpSJDrK7ta8g3ltdGT1qjk4pNxm58Ucj/htgmCyRq+fAjquq6AILzCIRo7GrE9K/nZc7vKpCRHpHQylUr4jwHhEN2v0p5a2hpv+04Gxx76NF5AcmV7nSizh4ou+mHBFhGcTFHBDTgnGRpQ6iU8bcA43ntRcW9d81OHdPRS0ciN0gLfWxgccqAZjkxz/I7dWKJoPd2xeLNTiBgfsdjppTwmnuikr4IW766Y0Vsho/9rUsGGPuuChf4XQpuMaavVbogtTGkmVcWrdGWCpo3ZhrgOEygSXu2fiqt7QGTpRB7Kl4okifHSCX6YPNjBRoCP7p6f1wBPRlTPP5H0NAp25UhtZp1r/QTe46u1jU0bowUUqvlhGZO7OkO3PTyNaow8z83JwDRv0IhYigaUS0wQDAwMD/+QvePNkiMkkdeEAAAAASUVORK5CYII="/>
+<link rel="stylesheet" href="wp-brand.css"/>
+<style>
+  .canvas{max-width:1120px}
+  .master{
+    display:block; text-decoration:none; color:#fff;
+    background:var(--wp); border:1px solid var(--wp-soft);
+    border-radius:var(--card-radius); padding:20px 24px; margin:8px 0 6px;
+    box-shadow:0 8px 22px rgba(234,70,72,0.22); transition:transform .15s, box-shadow .15s;
+  }
+  .master:hover{transform:translateY(-2px); box-shadow:0 12px 28px rgba(234,70,72,0.28)}
+  .master .nm{font-weight:800; font-size:17px; letter-spacing:-0.01em}
+  .master .ds{font-size:13.5px; color:rgba(255,255,255,0.9); margin-top:4px; line-height:1.5}
+  .sect{
+    margin:34px 0 14px; font-size:11px; font-weight:700; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--wp);
+  }
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:16px}
+  .cat{
+    display:block; text-decoration:none; color:var(--text-primary);
+    background:var(--bg-card); border:1px solid var(--border); border-top:3px solid var(--wp);
+    border-radius:var(--card-radius); padding:18px 20px;
+    box-shadow:0 1px 2px rgba(7,9,9,0.04); transition:transform .15s, box-shadow .15s;
+  }
+  .cat:hover{transform:translateY(-2px); box-shadow:0 8px 22px rgba(7,9,9,0.08)}
+  .cat .h{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+  .cat .t{font-weight:800; font-size:16px; color:var(--text-primary)}
+  .cat .n{
+    font-size:11px; font-weight:700; color:var(--wp); background:var(--wp-bg);
+    border-radius:var(--r-full); padding:3px 11px; white-space:nowrap;
+  }
+  .cat .sk{font-size:13px; color:var(--text-secondary); margin-top:9px; line-height:1.55}
+  .cat .sk code{font-size:11.5px; background:var(--bg-alt); padding:1px 5px; border-radius:var(--r-sm); color:var(--text-primary)}
+  .mini{display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:14px}
+  .stand{
+    background:var(--bg-alt); border:1px solid var(--border); border-left:4px solid var(--wp);
+    border-radius:var(--r-lg); padding:14px 16px;
+  }
+  .stand .t{font-weight:800; font-size:14px; color:var(--wp)}
+  .stand .t span{font-weight:500; color:var(--text-muted)}
+  .stand .d{font-size:12.5px; color:var(--text-secondary); margin-top:5px; line-height:1.5}
+</style>
+</head>
+<body>
+<nav class="wp-nav">
+  <a href="skills-index.html"><img class="nav-logo" src="wp-logo-dark.svg" alt="Webprofits"/></a>
+  <span class="nav-right">Skills library</span>
+</nav>
+
+<header class="wp-head">
+  <span class="eyebrow">Skills library</span>
+  <h1>Skills — category map</h1>
+  <div class="lead">Every skill in the <code>wp-skills</code> library, grouped by category. Each category links to its own flow page showing how those skills sequence and relate. Start with the master client lifecycle for the cross-category big picture.</div>
+</header>
+
+<div class="canvas">
+  <a class="master" href="skills-sequence-flowchart-described.html">
+    <div class="nm">★ Master — client lifecycle sequence →</div>
+    <div class="ds">The end-to-end order skills run when onboarding and delivering for a client, across all categories.</div>
+  </a>
+
+  <div class="sect">Categories</div>
+  <div class="grid">
+    <a class="cat" href="research-flow.html">
+      <div class="h"><span class="t">Research</span><span class="n">10 skills</span></div>
+      <div class="sk">The foundation layer. <code>client-enrichment</code> → <code>client-intelligence</code> → <code>product-enrichment</code> → <code>style-guide-builder</code>, fed by Apify scrapers + <code>deep-research</code>.</div>
+    </a>
+    <a class="cat" href="paid-search-flow.html">
+      <div class="h"><span class="t">Paid Search</span><span class="n">6 skills</span></div>
+      <div class="sk">Google &amp; Microsoft Ads. Audits → <code>google-ads-campaign-build</code> → <code>full-landing-page-builder</code> → <code>gads-msads-search-clone</code>.</div>
+    </a>
+    <a class="cat" href="paid-social-flow.html">
+      <div class="h"><span class="t">Paid Social</span><span class="n">3 skills</span></div>
+      <div class="sk">Meta Ads. <code>meta-ads-audit</code> → <code>meta-ads-strategy</code> → <code>creative-dashboard-builder</code>.</div>
+    </a>
+    <a class="cat" href="seo-flow.html">
+      <div class="h"><span class="t">SEO / AEO</span><span class="n">7 skills</span></div>
+      <div class="sk">Pre-sale enrichment → prebrief → proposal, then content delivery + <code>llm-visibility-report</code>.</div>
+    </a>
+    <a class="cat" href="sales-flow.html">
+      <div class="h"><span class="t">Sales</span><span class="n">4 skills</span></div>
+      <div class="sk"><code>sales-enrichment</code> → <code>sales-onramp</code> orchestrating audits + <code>sales-proposal</code>.</div>
+    </a>
+    <a class="cat" href="mcp-flow.html">
+      <div class="h"><span class="t">MCP / Access</span><span class="n">5 skills</span></div>
+      <div class="sk">One-time provisioning of Google, Microsoft Ads, Shopify &amp; Google Workspace access.</div>
+    </a>
+    <a class="cat" href="operations-flow.html">
+      <div class="h"><span class="t">Operations</span><span class="n">6 skills</span></div>
+      <div class="sk">Portals (<code>client-portal-builder</code> → <code>update-portal</code>) plus security, migration, meetings &amp; team lookup.</div>
+    </a>
+    <a class="cat" href="global-flow.html">
+      <div class="h"><span class="t">Global</span><span class="n">11 skills</span></div>
+      <div class="sk">Session bookends (<code>startup</code>/<code>wrapup</code>), build/deploy primitives, and meta-utilities.</div>
+    </a>
+    <a class="cat" href="thinking-flow.html">
+      <div class="h"><span class="t">Thinking</span><span class="n">7 skills</span></div>
+      <div class="sk">A reasoning toolkit, not a sequence — pick the lens for the decision in front of you.</div>
+    </a>
+  </div>
+
+  <div class="sect">Standalone skills</div>
+  <div class="mini">
+    <div class="stand">
+      <div class="t">copywriting <span>· Content</span></div>
+      <div class="d">World-class direct-response copywriting for landing pages, sales pages &amp; conversion content.</div>
+    </div>
+    <div class="stand">
+      <div class="t">lead-gen-msp <span>· Lead-gen</span></div>
+      <div class="d">Lead-generation workflow for managed-service-provider campaigns.</div>
+    </div>
+    <div class="stand">
+      <div class="t">image-ad-briefing <span>· Top-level</span></div>
+      <div class="d">Zero-knowledge → publishable image-ad concepts: research, scrape, personas, 30–40 staged concepts.</div>
+    </div>
+  </div>
+</div>
+
+<footer class="wp-foot">
+  <div class="foot-inner">
+    <img class="footer-logo" src="wp-logo-white.svg" alt="Webprofits"/>
+    <p class="tagline">"We believe there's always a smarter, faster + better way of doing things"</p>
+    <p class="foot-note"><strong>Empty categories:</strong> Customer Lifecycle and Other have no skills yet. Cross-cutting Global skills — <code>webprofits-brand</code>, <code>data-integrity</code>, <code>pages-publish</code> — load alongside many skills rather than running standalone; see the Global page.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>Sales — Skill Flow | Webprofits</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAkFBMVEUAAADrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRke0ZpdwAAAAL3RSTlMA9QXrUqBE+ttIPhjw4MaOhHTZwrdfOB0NCaWafU4xp2pmLdG+spN4WhPkqiXIb6MDSYwAAAHXSURBVFjD7ZTdcuIwDIUPOOQfEkJIwz+ULoW2u37/t1vHimVgdrxJLzv5LhifwZEl+cgYGBj4Wewui2kqijLzanyDYyiZdBKjJ/WbfKTsF2LFx1sOJ8/3fe+0zXww+wrMLcuPXhx7x/wdG/5sujnu4ui0HklLBkMiZcSikgy4+CVvncgWEa1gmEu5ZjGuZrRjESOgVZHAYiJsYQnVGbAkesMvtdpSJDrK7ta8g3ltdGT1qjk4pNxm58Ucj/htgmCyRq+fAjquq6AILzCIRo7GrE9K/nZc7vKpCRHpHQylUr4jwHhEN2v0p5a2hpv+04Gxx76NF5AcmV7nSizh4ou+mHBFhGcTFHBDTgnGRpQ6iU8bcA43ntRcW9d81OHdPRS0ciN0gLfWxgccqAZjkxz/I7dWKJoPd2xeLNTiBgfsdjppTwmnuikr4IW766Y0Vsho/9rUsGGPuuChf4XQpuMaavVbogtTGkmVcWrdGWCpo3ZhrgOEygSXu2fiqt7QGTpRB7Kl4okifHSCX6YPNjBRoCP7p6f1wBPRlTPP5H0NAp25UhtZp1r/QTe46u1jU0bowUUqvlhGZO7OkO3PTyNaow8z83JwDRv0IhYigaUS0wQDAwMD/+QvePNkiMkkdeEAAAAASUVORK5CYII="/>
+<link rel="stylesheet" href="wp-brand.css"/>
+<style>.canvas{max-width:860px}</style>
+</head>
+<body>
+<nav class="wp-nav">
+  <a href="skills-index.html"><img class="nav-logo" src="wp-logo-dark.svg" alt="Webprofits"/></a>
+  <span class="nav-right">Skills library</span>
+</nav>
+
+<header class="wp-head">
+  <div class="crumb"><a href="skills-index.html">← Category map</a></div>
+  <span class="eyebrow">Sales</span>
+  <h1>Sales — skill flow</h1>
+  <div class="lead">From a raw lead list to a sent proposal. <code>sales-onramp</code> is the orchestrator — once access is confirmed it sequences enrichment, per-channel audits, and the proposal automatically.</div>
+</header>
+
+<div class="canvas">
+  <div class="phase">0 · Lead triage (optional)</div>
+  <div class="row">
+    <div class="card alt">
+      <div class="nm">sales-enrichment</div>
+      <div class="ds">Enrich a raw list (webinar / conference / form / LinkedIn) into a ranked, WP-fit-scored prospect dashboard with filter chips. Decides who's worth pursuing.</div>
+    </div>
+  </div>
+
+  <div class="arrow">▼ <span>after a call + confirmed read-only access</span></div>
+  <div class="phase">1 · Orchestrated onboarding</div>
+  <div class="row">
+    <div class="card orch">
+      <div class="nm">sales-onramp  ⟲</div>
+      <div class="ds">End-to-end orchestrator. Sequences: client-enrichment → parallel per-channel audits → discovery-extract + recommendation → client-portal-builder → sales-proposal → pages-publish → Gmail draft. Updates status.yml at each gate.</div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="lbl">↳ what it calls internally</div>
+    <div class="row">
+      <div class="card">
+        <div class="nm">ecom-performance-audit</div>
+        <div class="ds">Cross-channel audit (Meta, Google, Klaviyo, Shopify) — a polished HTML dashboard that doubles as a sales tool. Also runnable standalone.</div>
+      </div>
+      <div class="card">
+        <div class="nm">sales-proposal</div>
+        <div class="ds">Discovery extract + per-channel audits + combined dashboard + client-facing proposal HTML in the canonical shape. Read-only MCPs only — never writes.</div>
+      </div>
+    </div>
+    <div class="note">read-only MCPs throughout — no Pipeboard writes during sales</div>
+  </div>
+</div>
+
+<footer class="wp-foot">
+  <div class="foot-inner">
+    <img class="footer-logo" src="wp-logo-white.svg" alt="Webprofits"/>
+    <p class="tagline">"We believe there's always a smarter, faster + better way of doing things"</p>
+    <p class="foot-note"><strong>Note:</strong> the channel audits referenced by the onramp (Google / Meta) live in the Paid Search &amp; Paid Social flows; <code>sales-proposal</code> and <code>ecom-performance-audit</code> can each be run on their own for a quick prospect pitch without the full orchestrator. Deployment of every artefact goes through <code>pages-publish</code>.</p>
+  </div>
+</footer>
+</body>
+</html>

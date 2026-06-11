@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>Client Lifecycle Sequence | Webprofits</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAkFBMVEUAAADrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRke0ZpdwAAAAL3RSTlMA9QXrUqBE+ttIPhjw4MaOhHTZwrdfOB0NCaWafU4xp2pmLdG+spN4WhPkqiXIb6MDSYwAAAHXSURBVFjD7ZTdcuIwDIUPOOQfEkJIwz+ULoW2u37/t1vHimVgdrxJLzv5LhifwZEl+cgYGBj4Wewui2kqijLzanyDYyiZdBKjJ/WbfKTsF2LFx1sOJ8/3fe+0zXww+wrMLcuPXhx7x/wdG/5sujnu4ui0HklLBkMiZcSikgy4+CVvncgWEa1gmEu5ZjGuZrRjESOgVZHAYiJsYQnVGbAkesMvtdpSJDrK7ta8g3ltdGT1qjk4pNxm58Ucj/htgmCyRq+fAjquq6AILzCIRo7GrE9K/nZc7vKpCRHpHQylUr4jwHhEN2v0p5a2hpv+04Gxx76NF5AcmV7nSizh4ou+mHBFhGcTFHBDTgnGRpQ6iU8bcA43ntRcW9d81OHdPRS0ciN0gLfWxgccqAZjkxz/I7dWKJoPd2xeLNTiBgfsdjppTwmnuikr4IW766Y0Vsho/9rUsGGPuuChf4XQpuMaavVbogtTGkmVcWrdGWCpo3ZhrgOEygSXu2fiqt7QGTpRB7Kl4okifHSCX6YPNjBRoCP7p6f1wBPRlTPP5H0NAp25UhtZp1r/QTe46u1jU0bowUUqvlhGZO7OkO3PTyNaow8z83JwDRv0IhYigaUS0wQDAwMD/+QvePNkiMkkdeEAAAAASUVORK5CYII="/>
+<link rel="stylesheet" href="wp-brand.css"/>
+<style>
+  /* Flowchart node-type palette — remapped to brand-sanctioned semantic/channel tokens */
+  :root{
+    --start:#047857; --end:#EA4648; --process:#1D4ED8; --orch:#7C3AED;
+    --decision:#B45309; --research:#1D4ED8; --audit:#0668E1;
+    --sales:#D63A3C; --prod:#34A853; --report:#B45309;
+    --band:#F7F6F5; --bandline:#E0DEDC;
+  }
+  .legend{display:flex;flex-wrap:wrap;gap:16px;padding:14px 40px 4px;max-width:var(--wrap-max);margin:0 auto;font-size:12.5px;color:var(--text-secondary)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+  .wrap{padding:8px 16px 16px;overflow-x:auto}
+  svg{display:block;margin:0 auto}
+  text{font-family:var(--font-sans);fill:#fff;font-size:13px}
+  .node-title{font-weight:700}
+  .node-sub{font-size:10.5px;fill:rgba(255,255,255,.88)}
+  .band-label{fill:var(--text-primary);font-weight:800;font-size:14px}
+  .band-num{fill:var(--wp);font-weight:700;font-size:11px;letter-spacing:.08em}
+  .edge-label{fill:var(--text-muted);font-size:11px;font-weight:600}
+  .note{fill:var(--text-muted);font-size:11px;font-style:italic}
+</style>
+</head>
+<body>
+<nav class="wp-nav">
+  <a href="skills-index.html"><img class="nav-logo" src="wp-logo-dark.svg" alt="Webprofits"/></a>
+  <span class="nav-right">Skills library</span>
+</nav>
+<header class="wp-head">
+  <div class="crumb"><a href="skills-index.html">← Category map</a></div>
+  <span class="eyebrow">Master sequence</span>
+  <h1>Client lifecycle sequence</h1>
+  <div class="lead">The order skills run when taking on and delivering for a client. The spine follows the canonical <strong>sales-onramp</strong> pipeline; phases above and below it cover session bookends, access setup, deep production, and ongoing reporting. Foundation research is the hard prerequisite — <strong>client-enrichment</strong> is the FIRST step for any new client and gates almost everything downstream.</div>
+</header>
+
+<div class="legend">
+  <span><i class="sw" style="background:var(--start)"></i>Start / End</span>
+  <span><i class="sw" style="background:var(--orch)"></i>Orchestrator</span>
+  <span><i class="sw" style="background:var(--research)"></i>Research / Foundation</span>
+  <span><i class="sw" style="background:var(--audit)"></i>Audit (diagnostic)</span>
+  <span><i class="sw" style="background:var(--sales)"></i>Sales / Proposal</span>
+  <span><i class="sw" style="background:var(--prod)"></i>Strategy / Production</span>
+  <span><i class="sw" style="background:var(--report)"></i>Reporting / Ops</span>
+  <span><i class="sw" style="background:var(--decision)"></i>Decision</span>
+</div>
+
+<div class="wrap">
+<svg viewBox="0 0 1180 2080" width="1180" role="img" aria-label="Client lifecycle skill sequence flowchart">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C8C5C2"/>
+    </marker>
+    <marker id="arrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#047857"/>
+    </marker>
+  </defs>
+
+  <!-- ============ PHASE BANDS (backgrounds) ============ -->
+  <g>
+    <rect x="30"  y="60"   width="1120" height="120" rx="10" fill="var(--band)" stroke="var(--bandline)"/>
+    <rect x="30"  y="200"  width="1120" height="150" rx="10" fill="var(--band)" stroke="var(--bandline)"/>
+    <rect x="30"  y="370"  width="1120" height="250" rx="10" fill="var(--band)" stroke="var(--bandline)"/>
+    <rect x="30"  y="640"  width="1120" height="230" rx="10" fill="var(--band)" stroke="var(--bandline)"/>
+    <rect x="30"  y="890"  width="1120" height="300" rx="10" fill="var(--band)" stroke="var(--bandline)"/>
+    <rect x="30"  y="1210" width="1120" height="430" rx="10" fill="var(--band)" stroke="var(--bandline)"/>
+    <rect x="30"  y="1660" width="1120" height="230" rx="10" fill="var(--band)" stroke="var(--bandline)"/>
+    <rect x="30"  y="1910" width="1120" height="120" rx="10" fill="var(--band)" stroke="var(--bandline)"/>
+  </g>
+  <g>
+    <text class="band-num"   x="48" y="86">PHASE 0</text>
+    <text class="band-label" x="48" y="106">Session Start</text>
+    <text class="band-num"   x="48" y="226">PHASE 1</text>
+    <text class="band-label" x="48" y="246">Access &amp; MCP Setup</text>
+    <text class="band-num"   x="48" y="396">PHASE 2</text>
+    <text class="band-label" x="48" y="416">Foundation Research</text>
+    <text class="band-num"   x="48" y="666">PHASE 3</text>
+    <text class="band-label" x="48" y="686">Diagnostic Audits</text>
+    <text class="band-num"   x="48" y="916">PHASE 4</text>
+    <text class="band-label" x="48" y="936">Sales &amp; Proposal</text>
+    <text class="band-num"   x="48" y="1236">PHASE 5</text>
+    <text class="band-label" x="48" y="1256">Strategy &amp; Production</text>
+    <text class="band-num"   x="48" y="1686">PHASE 6</text>
+    <text class="band-label" x="48" y="1706">Reporting &amp; Maintenance</text>
+    <text class="band-num"   x="48" y="1936">PHASE 7</text>
+    <text class="band-label" x="48" y="1956">Session End</text>
+  </g>
+
+  <!-- ============ EDGES (drawn first, under nodes) ============ -->
+  <g fill="none" stroke="#C8C5C2" stroke-width="2">
+    <!-- start -> setup -->
+    <path d="M590,140 L590,200" marker-end="url(#arrow)"/>
+    <!-- setup -> enrichment -->
+    <path d="M590,300 L590,370" marker-end="url(#arrow)"/>
+    <!-- enrichment -> client-intelligence -->
+    <path d="M590,475 L590,505" marker-end="url(#arrow)"/>
+    <!-- client-intelligence -> product-enrichment + style-guide (split) -->
+    <path d="M520,548 C420,560 410,560 410,560" />
+    <path d="M590,548 L590,560 L410,560 L410,575" marker-end="url(#arrow)"/>
+    <path d="M590,548 L590,560 L770,560 L770,575" marker-end="url(#arrow)"/>
+    <!-- foundation -> audits -->
+    <path d="M590,620 L590,640" marker-end="url(#arrow)"/>
+    <!-- audits parallel fan: from spine point 590,700 to four audit boxes -->
+    <path d="M590,700 L590,716 L230,716 L230,735" marker-end="url(#arrow)"/>
+    <path d="M590,700 L590,716 L470,716 L470,735" marker-end="url(#arrow)"/>
+    <path d="M590,700 L590,716 L710,716 L710,735" marker-end="url(#arrow)"/>
+    <path d="M590,700 L590,716 L950,716 L950,735" marker-end="url(#arrow)"/>
+    <!-- audits converge -> sales -->
+    <path d="M230,795 L230,825 L590,825 L590,890" />
+    <path d="M470,795 L470,825 L590,825" />
+    <path d="M710,795 L710,825 L590,825" />
+    <path d="M950,795 L950,825 L590,825 L590,890" marker-end="url(#arrow)"/>
+    <!-- sales onramp internal chain -->
+    <path d="M590,1000 L590,1030" marker-end="url(#arrow)"/>
+    <path d="M590,1090 L590,1118" marker-end="url(#arrow)"/>
+    <!-- sales -> production -->
+    <path d="M590,1170 L590,1210" marker-end="url(#arrow)"/>
+    <!-- production fan -->
+    <path d="M590,1270 L590,1286 L210,1286 L210,1305" marker-end="url(#arrow)"/>
+    <path d="M590,1270 L590,1286 L450,1286 L450,1305" marker-end="url(#arrow)"/>
+    <path d="M590,1270 L590,1286 L730,1286 L730,1305" marker-end="url(#arrow)"/>
+    <path d="M590,1270 L590,1286 L970,1286 L970,1305" marker-end="url(#arrow)"/>
+    <!-- production second row links -->
+    <path d="M210,1365 L210,1395" marker-end="url(#arrow)"/>
+    <path d="M450,1365 L450,1395" marker-end="url(#arrow)"/>
+    <path d="M730,1365 L730,1395" marker-end="url(#arrow)"/>
+    <path d="M970,1365 L970,1395" marker-end="url(#arrow)"/>
+    <!-- production -> reporting -->
+    <path d="M210,1455 L210,1530 L590,1530 L590,1660" />
+    <path d="M450,1455 L450,1530 L590,1530" />
+    <path d="M730,1455 L730,1530 L590,1530" />
+    <path d="M970,1455 L970,1530 L590,1530 L590,1660" marker-end="url(#arrow)"/>
+    <!-- reporting fan -->
+    <path d="M590,1720 L590,1736 L300,1736 L300,1755" marker-end="url(#arrow)"/>
+    <path d="M590,1720 L590,1736 L590,1755" marker-end="url(#arrow)"/>
+    <path d="M590,1720 L590,1736 L880,1736 L880,1755" marker-end="url(#arrow)"/>
+    <!-- reporting -> session end -->
+    <path d="M300,1815 L300,1850 L590,1850 L590,1910" />
+    <path d="M590,1815 L590,1850" />
+    <path d="M880,1815 L880,1850 L590,1850 L590,1910" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- pages-publish gate (cross-cutting) edges -->
+  <g fill="none" stroke="#B45309" stroke-width="1.6" stroke-dasharray="5 4">
+    <path d="M1030,1145 L1125,1145 L1125,1581 L1095,1581" marker-end="url(#arrow)"/>
+    <path d="M935,1608 L935,1690 L680,1690 L680,1755" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- ============ NODES ============ -->
+  <!-- PHASE 0 -->
+  <g>
+    <rect x="500" y="90" width="180" height="50" rx="25" fill="var(--start)"/>
+    <text class="node-title" x="590" y="112" text-anchor="middle">startup</text>
+    <text class="node-sub" x="590" y="128" text-anchor="middle">load context · memory · skills</text>
+  </g>
+
+  <!-- PHASE 1: Setup (three boxes) -->
+  <g>
+    <rect x="300" y="240" width="200" height="56" rx="8" fill="var(--report)"/>
+    <text class="node-title" x="400" y="264" text-anchor="middle">google-mcp-setup</text>
+    <text class="node-sub" x="400" y="282" text-anchor="middle">GMC · GSC · GA · GTM · Ads</text>
+
+    <rect x="520" y="240" width="200" height="56" rx="8" fill="var(--report)"/>
+    <text class="node-title" x="620" y="264" text-anchor="middle">microsoft-ads-mcp-setup</text>
+    <text class="node-sub" x="620" y="282" text-anchor="middle">Bing Ads writes enabled</text>
+
+    <rect x="740" y="240" width="200" height="56" rx="8" fill="var(--report)"/>
+    <text class="node-title" x="840" y="264" text-anchor="middle">shopify-readonly</text>
+    <text class="node-sub" x="840" y="282" text-anchor="middle">15 client stores · read-only</text>
+  </g>
+
+  <!-- PHASE 2: Foundation -->
+  <g>
+    <rect x="455" y="420" width="270" height="55" rx="8" fill="var(--research)" stroke="#1E3A8A" stroke-width="2"/>
+    <text class="node-title" x="590" y="443" text-anchor="middle">client-enrichment</text>
+    <text class="node-sub" x="590" y="461" text-anchor="middle">★ FIRST STEP — canonical brand fact base</text>
+
+    <rect x="455" y="505" width="270" height="44" rx="8" fill="var(--research)"/>
+    <text class="node-title" x="590" y="532" text-anchor="middle">client-intelligence</text>
+
+    <rect x="290" y="575" width="240" height="40" rx="8" fill="var(--research)"/>
+    <text class="node-title" x="410" y="599" text-anchor="middle">product-enrichment</text>
+
+    <rect x="650" y="575" width="240" height="40" rx="8" fill="var(--research)"/>
+    <text class="node-title" x="770" y="599" text-anchor="middle">style-guide-builder</text>
+  </g>
+
+  <!-- PHASE 3: Audits -->
+  <g>
+    <rect x="130" y="735" width="200" height="60" rx="8" fill="var(--audit)"/>
+    <text class="node-title" x="230" y="758" text-anchor="middle">ecomm / leadgen</text>
+    <text class="node-title" x="230" y="774" text-anchor="middle">google-ads-audit</text>
+
+    <rect x="370" y="735" width="200" height="60" rx="8" fill="var(--audit)"/>
+    <text class="node-title" x="470" y="765" text-anchor="middle">meta-ads-audit</text>
+
+    <rect x="610" y="735" width="200" height="60" rx="8" fill="var(--audit)"/>
+    <text class="node-title" x="710" y="758" text-anchor="middle">cro-landing-</text>
+    <text class="node-title" x="710" y="774" text-anchor="middle">page-audit</text>
+
+    <rect x="850" y="735" width="200" height="60" rx="8" fill="var(--audit)"/>
+    <text class="node-title" x="950" y="758" text-anchor="middle">ecom-performance</text>
+    <text class="node-title" x="950" y="774" text-anchor="middle">-audit</text>
+    <text class="note" x="950" y="700" text-anchor="middle">run in parallel</text>
+  </g>
+
+  <!-- PHASE 4: Sales (orchestrator + chain) -->
+  <g>
+    <rect x="430" y="935" width="320" height="65" rx="10" fill="var(--orch)" stroke="#4C1D95" stroke-width="2"/>
+    <text class="node-title" x="590" y="962" text-anchor="middle" style="font-size:15px">sales-onramp  ⟲</text>
+    <text class="node-sub" x="590" y="982" text-anchor="middle">orchestrator — sequences enrichment → audits → proposal</text>
+
+    <rect x="430" y="1030" width="320" height="60" rx="8" fill="var(--sales)"/>
+    <text class="node-title" x="590" y="1054" text-anchor="middle">discovery-extract  +  recommendation</text>
+    <text class="node-sub" x="590" y="1072" text-anchor="middle">01-discovery · 02-recommendation</text>
+
+    <rect x="430" y="1118" width="320" height="52" rx="8" fill="var(--sales)"/>
+    <text class="node-title" x="590" y="1142" text-anchor="middle">sales-proposal  /  ecom-performance-audit</text>
+    <text class="node-sub" x="590" y="1159" text-anchor="middle">client-facing proposal HTML</text>
+
+    <rect x="800" y="935" width="230" height="44" rx="8" fill="var(--sales)"/>
+    <text class="node-title" x="915" y="962" text-anchor="middle">sales-enrichment</text>
+    <text class="note" x="915" y="1000" text-anchor="middle">pre-pipeline: rank a lead list</text>
+
+    <rect x="800" y="1118" width="230" height="52" rx="8" fill="var(--report)"/>
+    <text class="node-title" x="915" y="1142" text-anchor="middle">client-portal-builder</text>
+    <text class="node-sub" x="915" y="1159" text-anchor="middle">+ Gmail draft to prospect</text>
+  </g>
+
+  <!-- PHASE 5: Production row 1 -->
+  <g>
+    <rect x="110" y="1305" width="200" height="60" rx="8" fill="var(--prod)"/>
+    <text class="node-title" x="210" y="1329" text-anchor="middle">meta-ads-strategy</text>
+    <text class="node-sub" x="210" y="1347" text-anchor="middle">needs product-enrichment</text>
+
+    <rect x="350" y="1305" width="200" height="60" rx="8" fill="var(--prod)"/>
+    <text class="node-title" x="450" y="1329" text-anchor="middle">google-ads-</text>
+    <text class="node-title" x="450" y="1345" text-anchor="middle">campaign-build</text>
+
+    <rect x="630" y="1305" width="200" height="60" rx="8" fill="var(--prod)"/>
+    <text class="node-title" x="730" y="1329" text-anchor="middle">image-ad-briefing</text>
+    <text class="node-sub" x="730" y="1347" text-anchor="middle">30–40 concepts</text>
+
+    <rect x="870" y="1305" width="200" height="60" rx="8" fill="var(--prod)"/>
+    <text class="node-title" x="970" y="1329" text-anchor="middle">full-landing-</text>
+    <text class="node-title" x="970" y="1345" text-anchor="middle">page-builder</text>
+  </g>
+  <!-- PHASE 5: Production row 2 -->
+  <g>
+    <rect x="110" y="1395" width="200" height="58" rx="8" fill="var(--prod)"/>
+    <text class="node-title" x="210" y="1419" text-anchor="middle">creative-</text>
+    <text class="node-title" x="210" y="1435" text-anchor="middle">dashboard-builder</text>
+
+    <rect x="350" y="1395" width="200" height="58" rx="8" fill="var(--prod)"/>
+    <text class="node-title" x="450" y="1419" text-anchor="middle">gads-msads-</text>
+    <text class="node-title" x="450" y="1435" text-anchor="middle">search-clone</text>
+
+    <rect x="630" y="1395" width="200" height="58" rx="8" fill="var(--prod)"/>
+    <text class="node-title" x="730" y="1428" text-anchor="middle">copywriting</text>
+
+    <rect x="870" y="1395" width="200" height="58" rx="8" fill="var(--prod)"/>
+    <text class="node-title" x="970" y="1419" text-anchor="middle">seo-service-page /</text>
+    <text class="node-title" x="970" y="1435" text-anchor="middle">llm-visibility-report</text>
+  </g>
+
+  <!-- pages-publish gate node (cross-cutting deploy contract) -->
+  <g>
+    <rect x="885" y="1556" width="210" height="52" rx="8" fill="var(--report)" stroke="#7C2D12" stroke-width="2"/>
+    <text class="node-title" x="990" y="1580" text-anchor="middle" style="font-size:12px">pages-publish ⤳</text>
+    <text class="node-sub" x="990" y="1597" text-anchor="middle">deploy + verify gate (shared)</text>
+  </g>
+
+  <!-- PHASE 6: Reporting -->
+  <g>
+    <rect x="200" y="1755" width="200" height="60" rx="8" fill="var(--report)"/>
+    <text class="node-title" x="300" y="1779" text-anchor="middle">performance-</text>
+    <text class="node-title" x="300" y="1795" text-anchor="middle">reporting</text>
+
+    <rect x="490" y="1755" width="200" height="60" rx="8" fill="var(--report)"/>
+    <text class="node-title" x="590" y="1785" text-anchor="middle">update-portal</text>
+
+    <rect x="780" y="1755" width="200" height="60" rx="8" fill="var(--report)"/>
+    <text class="node-title" x="880" y="1779" text-anchor="middle">meeting-summary</text>
+    <text class="node-sub" x="880" y="1797" text-anchor="middle">Slack · Notion · Gmail</text>
+  </g>
+
+  <!-- PHASE 7: End -->
+  <g>
+    <rect x="500" y="1940" width="180" height="50" rx="25" fill="var(--end)"/>
+    <text class="node-title" x="590" y="1962" text-anchor="middle">wrapup</text>
+    <text class="node-sub" x="590" y="1978" text-anchor="middle">save to Supabase · push to GitHub</text>
+  </g>
+
+</svg>
+</div>
+
+<footer class="wp-foot">
+  <div class="foot-inner">
+    <img class="footer-logo" src="wp-logo-white.svg" alt="Webprofits"/>
+    <p class="tagline">"We believe there's always a smarter, faster + better way of doing things"</p>
+    <p class="foot-note"><strong>How to read this:</strong> the vertical spine is the canonical client delivery order. Boxes side-by-side within a phase run in parallel (or are interchangeable per channel).<br/>
+    <strong>The one hard rule:</strong> <code>client-enrichment</code> is the FIRST step for any new client and must run before any deliverable (strategy, audits, copy, ads, landing pages). <code>product-enrichment</code> gates <code>meta-ads-strategy</code>.<br/>
+    <strong>Cross-cutting:</strong> <code>pages-publish</code> (dashed line) is the deploy + verify contract every Pages deliverable calls; <code>webprofits-brand</code> and <code>data-integrity</code> load alongside any HTML build. <code>startup</code>/<code>wrapup</code> bookend every working session.<br/>
+    <em>Thinking skills (council, red-team, first-principles, etc.) and skill-ops (skill-creator, security-audit, workspace-migration) are meta/optional and sit outside the client delivery line.</em></p>
+  </div>
+</footer>
+</body>
+</html>

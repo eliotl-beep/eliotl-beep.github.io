@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>MCP / Access — Skill Flow | Webprofits</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAkFBMVEUAAADrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRkfrRke0ZpdwAAAAL3RSTlMA9QXrUqBE+ttIPhjw4MaOhHTZwrdfOB0NCaWafU4xp2pmLdG+spN4WhPkqiXIb6MDSYwAAAHXSURBVFjD7ZTdcuIwDIUPOOQfEkJIwz+ULoW2u37/t1vHimVgdrxJLzv5LhifwZEl+cgYGBj4Wewui2kqijLzanyDYyiZdBKjJ/WbfKTsF2LFx1sOJ8/3fe+0zXww+wrMLcuPXhx7x/wdG/5sujnu4ui0HklLBkMiZcSikgy4+CVvncgWEa1gmEu5ZjGuZrRjESOgVZHAYiJsYQnVGbAkesMvtdpSJDrK7ta8g3ltdGT1qjk4pNxm58Ucj/htgmCyRq+fAjquq6AILzCIRo7GrE9K/nZc7vKpCRHpHQylUr4jwHhEN2v0p5a2hpv+04Gxx76NF5AcmV7nSizh4ou+mHBFhGcTFHBDTgnGRpQ6iU8bcA43ntRcW9d81OHdPRS0ciN0gLfWxgccqAZjkxz/I7dWKJoPd2xeLNTiBgfsdjppTwmnuikr4IW766Y0Vsho/9rUsGGPuuChf4XQpuMaavVbogtTGkmVcWrdGWCpo3ZhrgOEygSXu2fiqt7QGTpRB7Kl4okifHSCX6YPNjBRoCP7p6f1wBPRlTPP5H0NAp25UhtZp1r/QTe46u1jU0bowUUqvlhGZO7OkO3PTyNaow8z83JwDRv0IhYigaUS0wQDAwMD/+QvePNkiMkkdeEAAAAASUVORK5CYII="/>
+<link rel="stylesheet" href="wp-brand.css"/>
+</head>
+<body>
+<nav class="wp-nav">
+  <a href="skills-index.html"><img class="nav-logo" src="wp-logo-dark.svg" alt="Webprofits"/></a>
+  <span class="nav-right">Skills library</span>
+</nav>
+
+<header class="wp-head">
+  <div class="crumb"><a href="skills-index.html">← Category map</a></div>
+  <span class="eyebrow">MCP / Access</span>
+  <h1>MCP / Access — skill flow</h1>
+  <div class="lead">One-time provisioning of the data connections every other skill depends on. These are mostly independent — run whichever the engagement needs — except the Google Workspace pair, which is install-then-use.</div>
+</header>
+
+<div class="canvas">
+  <div class="phase">Provision (parallel — run what you need)</div>
+  <div class="row">
+    <div class="card">
+      <div class="nm">google-mcp-setup</div>
+      <div class="ds">One-shot provision of GMC + GSC + GA + GTM (local Cloud-project MCPs) and Pipeboard Google Ads (hosted, for writes).</div>
+    </div>
+    <div class="card">
+      <div class="nm">microsoft-ads-mcp-setup</div>
+      <div class="ds">One-shot provision of the Microsoft Advertising (Bing Ads) MCP — local Azure-app + per-user dev token, writes enabled.</div>
+    </div>
+    <div class="card">
+      <div class="nm">shopify-readonly</div>
+      <div class="ds">Read-only Shopify Admin API access across all 15 Webprofits client stores. Strictly read-only.</div>
+    </div>
+  </div>
+
+  <div style="height:18px"></div>
+  <div class="phase">Google Workspace (install → use)</div>
+  <div class="row">
+    <div class="card">
+      <div class="nm">google-workspace-setup</div>
+      <div class="ds">Install &amp; configure the Google Workspace CLI (gws) for Drive, Sheets, Docs, Slides, Gmail, Calendar. Run once per machine.</div>
+    </div>
+    <div class="arrow" style="flex:0 0 30px">→</div>
+    <div class="card alt">
+      <div class="nm">google-workspace</div>
+      <div class="ds">Use the gws CLI — search files, read spreadsheet data, export docs, extract presentation content.</div>
+    </div>
+  </div>
+</div>
+
+<footer class="wp-foot">
+  <div class="foot-inner">
+    <img class="footer-logo" src="wp-logo-white.svg" alt="Webprofits"/>
+    <p class="tagline">"We believe there's always a smarter, faster + better way of doing things"</p>
+    <p class="foot-note"><strong>Note:</strong> these feed the rest of the library — <code>google-mcp-setup</code> powers every Google Ads / GA audit, <code>microsoft-ads-mcp-setup</code> is required by <code>gads-msads-search-clone</code>, and <code>shopify-readonly</code> backs the ecommerce audits. Setup writes to the user's own machine (e.g. <code>~/.claude.json</code>), the one allowed home-path exception in the repo's portability rule.</p>
+  </div>
+</footer>
+</body>
+</html>
