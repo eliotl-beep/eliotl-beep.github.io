@@ -35,18 +35,18 @@
   .solo{max-width:none; flex:1 1 100%}
 
   /* decision diamond (brand amber, per decision-node convention) */
-  .decision-wrap{display:flex; justify-content:center; padding:6px 0 2px; position:relative}
+  .decision-wrap{display:flex; justify-content:center; padding:4px 0 0; position:relative}
   .decision{
-    width:150px; height:76px; position:relative; display:flex; align-items:center; justify-content:center;
+    width:150px; height:128px; position:relative; display:flex; align-items:center; justify-content:center;
   }
   .decision::before{
-    content:""; position:absolute; inset:10px 22px;
-    background:#fff; border:2px solid var(--amber); transform:rotate(45deg) scale(1.18);
-    border-radius:6px;
+    content:""; position:absolute; width:86px; height:86px; left:50%; top:50%;
+    transform:translate(-50%,-50%) rotate(45deg);
+    background:#fff; border:2px solid var(--amber); border-radius:8px;
   }
   .decision span{
-    position:relative; font-size:12px; font-weight:700; color:var(--amber);
-    text-transform:uppercase; letter-spacing:0.06em;
+    position:relative; font-size:11px; font-weight:700; color:var(--amber);
+    text-transform:uppercase; letter-spacing:0.05em;
   }
 
   /* loop zone: relative container so the kill-loop rail can hug its right edge */
@@ -61,7 +61,8 @@
     border:5px solid transparent; border-right:8px solid var(--wp);
   }
   .loop-tag{
-    position:absolute; right:-46px; top:50%; transform:translateY(-50%) rotate(90deg); transform-origin:center;
+    position:absolute; right:-48px; top:50%; transform:translateY(-50%);
+    writing-mode:vertical-rl; /* keeps the label in its own thin vertical column outside the rail - never overlaps content */
     font-size:10px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
     color:var(--wp); white-space:nowrap;
   }
@@ -101,7 +102,8 @@
   }
   .meta-strip .pill.quiet{background:var(--bg-alt); color:var(--text-secondary); border:1px solid var(--border)}
 
-  @media (max-width:920px){
+  @media (max-width:1000px){
+    /* canvas (880px) + rail + vertical tag needs ~980px - below that the rail would clip, so swap to the inline note */
     .loop-rail,.loop-tag{display:none}
     .loop-note-mobile{display:block !important}
   }
@@ -139,7 +141,7 @@
   <!-- LOOP ZONE: stages 1-3 + decision -->
   <div class="loop-zone">
     <div class="loop-rail"></div>
-    <span class="loop-tag">killed &rarr; regenerate with attack findings (max 2 cycles)</span>
+    <span class="loop-tag">killed &rarr; regenerate (max 2 cycles)</span>
 
     <!-- STAGE 1 -->
     <div class="stage">
