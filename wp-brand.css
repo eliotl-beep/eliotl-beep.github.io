@@ -1,0 +1,148 @@
+/* ============================================================
+   Webprofits brand — skills map shared stylesheet
+   Tokens + typography + chrome mirror assets/design-system.css
+   from the webprofits-brand skill (May 2026 Gellix refresh).
+   ============================================================ */
+
+/* --- Gellix (self-hosted, bundled alongside in ./fonts/) --- */
+@font-face { font-family:'Gellix'; src:url('fonts/GellixRegular.woff2')   format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:'Gellix'; src:url('fonts/GellixMedium.woff2')    format('woff2'); font-weight:500; font-style:normal; font-display:swap; }
+@font-face { font-family:'Gellix'; src:url('fonts/GellixSemiBold.woff2')  format('woff2'); font-weight:600; font-style:normal; font-display:swap; }
+@font-face { font-family:'Gellix'; src:url('fonts/GellixBold.woff2')      format('woff2'); font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:'Gellix'; src:url('fonts/GellixExtraBold.woff2') format('woff2'); font-weight:800; font-style:normal; font-display:swap; }
+
+:root{
+  /* Backgrounds */
+  --bg-base:#FFFFFF; --bg-alt:#F7F6F5; --bg-card:#FFFFFF;
+  /* Borders */
+  --border:#E0DEDC; --border-med:#C8C5C2;
+  /* Text */
+  --text-primary:#070909; --text-secondary:#4A4A4A; --text-muted:#888888;
+  /* Brand red (Mandarin Red) */
+  --wp:#EA4648; --wp-soft:#D63A3C; --wp-bg:rgba(234,70,72,0.06);
+  /* Semantic / category-coding palette (brand-sanctioned) */
+  --green:#047857; --amber:#B45309; --blue:#1D4ED8; --purple:#7C3AED;
+  --meta-blue:#0668E1; --google-color:#34A853;
+  /* Radius */
+  --r-sm:6px; --r-md:10px; --r-lg:14px; --r-full:999px; --card-radius:16px;
+  /* Type */
+  --font-sans:'Gellix','Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --wrap-max:1180px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg-base); color:var(--text-primary);
+  font-family:var(--font-sans); font-size:16px; line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--wp)}
+code,.mono{font-family:'Gellix','Poppins',ui-monospace,Menlo,monospace}
+
+/* --- Page nav (marketing/credentialing chrome: logo + label, no period, no Download PDF) --- */
+.wp-nav{
+  position:sticky; top:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:16px; height:60px; padding:0 40px;
+  background:rgba(255,255,255,0.92); backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.wp-nav .nav-logo{height:22px;width:auto;display:block}
+.wp-nav .nav-right{
+  font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--text-muted);
+}
+
+/* --- Header block (eyebrow + title + lead) --- */
+header.wp-head{padding:34px 40px 6px; max-width:var(--wrap-max); margin:0 auto}
+.crumb{font-size:13px; font-weight:600; margin-bottom:14px}
+.crumb a{color:var(--wp); text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.eyebrow{
+  font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--wp); display:block; margin-bottom:10px;
+}
+h1{
+  margin:0 0 10px; font-size:clamp(28px,4vw,40px); font-weight:800;
+  letter-spacing:-0.02em; line-height:1.12; color:var(--text-primary);
+}
+.lead{color:var(--text-secondary); font-size:16px; max-width:760px; line-height:1.65}
+.lead code{font-size:13px; background:var(--bg-alt); padding:1px 6px; border-radius:var(--r-sm); color:var(--text-primary)}
+
+/* --- Canvas --- */
+.canvas{padding:18px 40px 56px; max-width:980px; margin:0 auto}
+
+/* --- Phase / stage labels --- */
+.phase{
+  margin:30px 0 12px; font-size:11px; font-weight:700; letter-spacing:0.14em;
+  text-transform:uppercase; color:var(--wp);
+}
+
+/* --- Flow rows + cards (shared across the 9 flow pages) --- */
+.row{display:flex; gap:16px; justify-content:center; flex-wrap:wrap}
+.card{
+  flex:1 1 0; min-width:220px; max-width:440px;
+  background:var(--bg-card); color:var(--text-primary);
+  border:1px solid var(--border); border-top:3px solid var(--wp);
+  border-radius:var(--card-radius); padding:16px 18px;
+  box-shadow:0 1px 2px rgba(7,9,9,0.04); transition:transform .15s, box-shadow .15s;
+}
+.card:hover{transform:translateY(-2px); box-shadow:0 8px 22px rgba(7,9,9,0.08)}
+.card .nm{font-weight:800; font-size:14px; color:var(--text-primary)}
+.card .ds{font-size:13px; margin-top:5px; line-height:1.55; color:var(--text-secondary)}
+/* Emphasis / lead-step / orchestrator: filled red, white text */
+.card.lead-step,.card.orch{
+  background:var(--wp); border-color:var(--wp-soft); border-top-color:var(--wp-soft); color:#fff;
+}
+.card.lead-step .nm,.card.orch .nm{color:#fff}
+.card.lead-step .ds,.card.orch .ds{color:rgba(255,255,255,0.92)}
+/* Feeder / optional / standalone: quieter, no red top bar, dashed hairline */
+.card.alt{
+  background:var(--bg-alt); border:1px dashed var(--border-med); border-top:1px dashed var(--border-med);
+}
+.card.alt .nm{color:var(--text-primary)}
+.card.alt:hover{transform:none; box-shadow:0 1px 2px rgba(7,9,9,0.04)}
+
+/* --- Arrows + notes --- */
+.arrow{display:flex; justify-content:center; align-items:center; color:var(--border-med); font-size:18px; padding:8px 0}
+.arrow span{font-size:11px; color:var(--text-muted); margin-left:8px; font-style:italic}
+.note{text-align:center; color:var(--text-muted); font-size:12px; font-style:italic; margin:8px 0}
+
+/* --- Grouping container (sub-pipeline / band) --- */
+.band,.sub{
+  border:1px dashed var(--border); border-radius:var(--card-radius);
+  padding:8px 16px 16px; margin-top:6px; background:var(--bg-alt);
+}
+.sub .lbl{
+  font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--wp); margin:8px 0 12px;
+}
+
+/* --- Footer (brand: white wordmark + verbatim tagline on ink band) --- */
+footer.wp-foot{
+  margin-top:24px; background:var(--text-primary); color:#fff;
+  padding:34px 40px;
+}
+footer.wp-foot .foot-inner{max-width:var(--wrap-max); margin:0 auto}
+footer.wp-foot .footer-logo{height:22px; width:auto; display:block; margin-bottom:14px}
+footer.wp-foot .tagline{
+  font-size:14px; font-weight:500; font-style:italic; color:rgba(255,255,255,0.4);
+  margin:0 0 16px; max-width:760px;
+}
+footer.wp-foot .foot-note{
+  font-size:12.5px; line-height:1.6; color:rgba(255,255,255,0.6); max-width:900px;
+}
+footer.wp-foot .foot-note code{
+  font-size:11.5px; background:rgba(255,255,255,0.08); padding:1px 6px; border-radius:var(--r-sm);
+  color:rgba(255,255,255,0.85);
+}
+footer.wp-foot a{color:#fff}
+
+/* --- Responsive --- */
+@media (max-width:768px){
+  .wp-nav{padding:0 16px}
+  header.wp-head,.canvas{padding-left:16px; padding-right:16px}
+  footer.wp-foot{padding:28px 16px}
+  .row{gap:12px}
+}
