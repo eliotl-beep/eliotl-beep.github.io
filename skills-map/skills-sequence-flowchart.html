@@ -20,9 +20,9 @@
   .sw{width:14px;height:14px;border-radius:3px;display:inline-block}
   .wrap{padding:8px 16px 16px;overflow-x:auto}
   svg{display:block;margin:0 auto}
-  text{font-family:var(--font-sans);fill:#fff;font-size:13px}
+  text{font-family:var(--font-sans);fill:var(--text-primary);font-size:13px}
   .node-title{font-weight:700}
-  .node-sub{font-size:10.5px;fill:rgba(255,255,255,.88)}
+  .node-sub{font-size:10.5px;fill:var(--text-secondary)}
   .band-label{fill:var(--text-primary);font-weight:800;font-size:14px}
   .band-num{fill:var(--wp);font-weight:700;font-size:11px;letter-spacing:.08em}
   .edge-label{fill:var(--text-muted);font-size:11px;font-weight:600}
@@ -156,56 +156,56 @@
   <!-- ============ NODES ============ -->
   <!-- PHASE 0 -->
   <g>
-    <rect x="500" y="90" width="180" height="50" rx="25" fill="var(--start)"/>
+    <rect x="500" y="90" width="180" height="50" rx="25" fill="#FFFFFF" stroke="var(--start)" stroke-width="1.5"/>
     <text class="node-title" x="590" y="112" text-anchor="middle">startup</text>
     <text class="node-sub" x="590" y="128" text-anchor="middle">load context · memory · skills</text>
   </g>
 
   <!-- PHASE 1: Setup (three boxes) -->
   <g>
-    <rect x="300" y="240" width="200" height="56" rx="8" fill="var(--report)"/>
+    <rect x="300" y="240" width="200" height="56" rx="8" fill="#FFFFFF" stroke="var(--report)" stroke-width="1.5"/>
     <text class="node-title" x="400" y="264" text-anchor="middle">google-mcp-setup</text>
     <text class="node-sub" x="400" y="282" text-anchor="middle">GMC · GSC · GA · GTM · Ads</text>
 
-    <rect x="520" y="240" width="200" height="56" rx="8" fill="var(--report)"/>
+    <rect x="520" y="240" width="200" height="56" rx="8" fill="#FFFFFF" stroke="var(--report)" stroke-width="1.5"/>
     <text class="node-title" x="620" y="264" text-anchor="middle">microsoft-ads-mcp-setup</text>
     <text class="node-sub" x="620" y="282" text-anchor="middle">Bing Ads writes enabled</text>
 
-    <rect x="740" y="240" width="200" height="56" rx="8" fill="var(--report)"/>
+    <rect x="740" y="240" width="200" height="56" rx="8" fill="#FFFFFF" stroke="var(--report)" stroke-width="1.5"/>
     <text class="node-title" x="840" y="264" text-anchor="middle">shopify-readonly</text>
     <text class="node-sub" x="840" y="282" text-anchor="middle">15 client stores · read-only</text>
   </g>
 
   <!-- PHASE 2: Foundation -->
   <g>
-    <rect x="455" y="420" width="270" height="55" rx="8" fill="var(--research)" stroke="#1E3A8A" stroke-width="2"/>
+    <rect x="455" y="420" width="270" height="55" rx="8" fill="#FCEBEB" stroke="#EA4648" stroke-width="2.5"/>
     <text class="node-title" x="590" y="443" text-anchor="middle">client-enrichment</text>
     <text class="node-sub" x="590" y="461" text-anchor="middle">★ FIRST STEP — canonical brand fact base</text>
 
-    <rect x="455" y="505" width="270" height="44" rx="8" fill="var(--research)"/>
+    <rect x="455" y="505" width="270" height="44" rx="8" fill="#FFFFFF" stroke="var(--research)" stroke-width="1.5"/>
     <text class="node-title" x="590" y="532" text-anchor="middle">client-intelligence</text>
 
-    <rect x="290" y="575" width="240" height="40" rx="8" fill="var(--research)"/>
+    <rect x="290" y="575" width="240" height="40" rx="8" fill="#FFFFFF" stroke="var(--research)" stroke-width="1.5"/>
     <text class="node-title" x="410" y="599" text-anchor="middle">product-enrichment</text>
 
-    <rect x="650" y="575" width="240" height="40" rx="8" fill="var(--research)"/>
+    <rect x="650" y="575" width="240" height="40" rx="8" fill="#FFFFFF" stroke="var(--research)" stroke-width="1.5"/>
     <text class="node-title" x="770" y="599" text-anchor="middle">style-guide-builder</text>
   </g>
 
   <!-- PHASE 3: Audits -->
   <g>
-    <rect x="130" y="735" width="200" height="60" rx="8" fill="var(--audit)"/>
+    <rect x="130" y="735" width="200" height="60" rx="8" fill="#FFFFFF" stroke="var(--audit)" stroke-width="1.5"/>
     <text class="node-title" x="230" y="758" text-anchor="middle">ecomm / leadgen</text>
     <text class="node-title" x="230" y="774" text-anchor="middle">google-ads-audit</text>
 
-    <rect x="370" y="735" width="200" height="60" rx="8" fill="var(--audit)"/>
+    <rect x="370" y="735" width="200" height="60" rx="8" fill="#FFFFFF" stroke="var(--audit)" stroke-width="1.5"/>
     <text class="node-title" x="470" y="765" text-anchor="middle">meta-ads-audit</text>
 
-    <rect x="610" y="735" width="200" height="60" rx="8" fill="var(--audit)"/>
+    <rect x="610" y="735" width="200" height="60" rx="8" fill="#FFFFFF" stroke="var(--audit)" stroke-width="1.5"/>
     <text class="node-title" x="710" y="758" text-anchor="middle">cro-landing-</text>
     <text class="node-title" x="710" y="774" text-anchor="middle">page-audit</text>
 
-    <rect x="850" y="735" width="200" height="60" rx="8" fill="var(--audit)"/>
+    <rect x="850" y="735" width="200" height="60" rx="8" fill="#FFFFFF" stroke="var(--audit)" stroke-width="1.5"/>
     <text class="node-title" x="950" y="758" text-anchor="middle">ecom-performance</text>
     <text class="node-title" x="950" y="774" text-anchor="middle">-audit</text>
     <text class="note" x="950" y="700" text-anchor="middle">run in parallel</text>
@@ -213,87 +213,87 @@
 
   <!-- PHASE 4: Sales (orchestrator + chain) -->
   <g>
-    <rect x="430" y="935" width="320" height="65" rx="10" fill="var(--orch)" stroke="#4C1D95" stroke-width="2"/>
+    <rect x="430" y="935" width="320" height="65" rx="10" fill="#FCEBEB" stroke="#EA4648" stroke-width="2.5"/>
     <text class="node-title" x="590" y="962" text-anchor="middle" style="font-size:15px">sales-onramp  ⟲</text>
     <text class="node-sub" x="590" y="982" text-anchor="middle">orchestrator — sequences enrichment → audits → proposal</text>
 
-    <rect x="430" y="1030" width="320" height="60" rx="8" fill="var(--sales)"/>
+    <rect x="430" y="1030" width="320" height="60" rx="8" fill="#FFFFFF" stroke="var(--sales)" stroke-width="1.5"/>
     <text class="node-title" x="590" y="1054" text-anchor="middle">discovery-extract  +  recommendation</text>
     <text class="node-sub" x="590" y="1072" text-anchor="middle">01-discovery · 02-recommendation</text>
 
-    <rect x="430" y="1118" width="320" height="52" rx="8" fill="var(--sales)"/>
+    <rect x="430" y="1118" width="320" height="52" rx="8" fill="#FFFFFF" stroke="var(--sales)" stroke-width="1.5"/>
     <text class="node-title" x="590" y="1142" text-anchor="middle">sales-proposal  /  ecom-performance-audit</text>
     <text class="node-sub" x="590" y="1159" text-anchor="middle">client-facing proposal HTML</text>
 
-    <rect x="800" y="935" width="230" height="44" rx="8" fill="var(--sales)"/>
+    <rect x="800" y="935" width="230" height="44" rx="8" fill="#FFFFFF" stroke="var(--sales)" stroke-width="1.5"/>
     <text class="node-title" x="915" y="962" text-anchor="middle">sales-enrichment</text>
     <text class="note" x="915" y="1000" text-anchor="middle">pre-pipeline: rank a lead list</text>
 
-    <rect x="800" y="1118" width="230" height="52" rx="8" fill="var(--report)"/>
+    <rect x="800" y="1118" width="230" height="52" rx="8" fill="#FFFFFF" stroke="var(--report)" stroke-width="1.5"/>
     <text class="node-title" x="915" y="1142" text-anchor="middle">client-portal-builder</text>
     <text class="node-sub" x="915" y="1159" text-anchor="middle">+ Gmail draft to prospect</text>
   </g>
 
   <!-- PHASE 5: Production row 1 -->
   <g>
-    <rect x="110" y="1305" width="200" height="60" rx="8" fill="var(--prod)"/>
+    <rect x="110" y="1305" width="200" height="60" rx="8" fill="#FFFFFF" stroke="var(--prod)" stroke-width="1.5"/>
     <text class="node-title" x="210" y="1329" text-anchor="middle">meta-ads-strategy</text>
     <text class="node-sub" x="210" y="1347" text-anchor="middle">needs product-enrichment</text>
 
-    <rect x="350" y="1305" width="200" height="60" rx="8" fill="var(--prod)"/>
+    <rect x="350" y="1305" width="200" height="60" rx="8" fill="#FFFFFF" stroke="var(--prod)" stroke-width="1.5"/>
     <text class="node-title" x="450" y="1329" text-anchor="middle">google-ads-</text>
     <text class="node-title" x="450" y="1345" text-anchor="middle">campaign-build</text>
 
-    <rect x="630" y="1305" width="200" height="60" rx="8" fill="var(--prod)"/>
+    <rect x="630" y="1305" width="200" height="60" rx="8" fill="#FFFFFF" stroke="var(--prod)" stroke-width="1.5"/>
     <text class="node-title" x="730" y="1329" text-anchor="middle">image-ad-briefing</text>
     <text class="node-sub" x="730" y="1347" text-anchor="middle">30–40 concepts</text>
 
-    <rect x="870" y="1305" width="200" height="60" rx="8" fill="var(--prod)"/>
+    <rect x="870" y="1305" width="200" height="60" rx="8" fill="#FFFFFF" stroke="var(--prod)" stroke-width="1.5"/>
     <text class="node-title" x="970" y="1329" text-anchor="middle">full-landing-</text>
     <text class="node-title" x="970" y="1345" text-anchor="middle">page-builder</text>
   </g>
   <!-- PHASE 5: Production row 2 -->
   <g>
-    <rect x="110" y="1395" width="200" height="58" rx="8" fill="var(--prod)"/>
+    <rect x="110" y="1395" width="200" height="58" rx="8" fill="#FFFFFF" stroke="var(--prod)" stroke-width="1.5"/>
     <text class="node-title" x="210" y="1419" text-anchor="middle">creative-</text>
     <text class="node-title" x="210" y="1435" text-anchor="middle">dashboard-builder</text>
 
-    <rect x="350" y="1395" width="200" height="58" rx="8" fill="var(--prod)"/>
+    <rect x="350" y="1395" width="200" height="58" rx="8" fill="#FFFFFF" stroke="var(--prod)" stroke-width="1.5"/>
     <text class="node-title" x="450" y="1419" text-anchor="middle">gads-msads-</text>
     <text class="node-title" x="450" y="1435" text-anchor="middle">search-clone</text>
 
-    <rect x="630" y="1395" width="200" height="58" rx="8" fill="var(--prod)"/>
+    <rect x="630" y="1395" width="200" height="58" rx="8" fill="#FFFFFF" stroke="var(--prod)" stroke-width="1.5"/>
     <text class="node-title" x="730" y="1428" text-anchor="middle">copywriting</text>
 
-    <rect x="870" y="1395" width="200" height="58" rx="8" fill="var(--prod)"/>
+    <rect x="870" y="1395" width="200" height="58" rx="8" fill="#FFFFFF" stroke="var(--prod)" stroke-width="1.5"/>
     <text class="node-title" x="970" y="1419" text-anchor="middle">seo-service-page /</text>
     <text class="node-title" x="970" y="1435" text-anchor="middle">llm-visibility-report</text>
   </g>
 
   <!-- pages-publish gate node (cross-cutting deploy contract) -->
   <g>
-    <rect x="885" y="1556" width="210" height="52" rx="8" fill="var(--report)" stroke="#7C2D12" stroke-width="2"/>
+    <rect x="885" y="1556" width="210" height="52" rx="8" fill="#FFFFFF" stroke="#EA4648" stroke-width="2"/>
     <text class="node-title" x="990" y="1580" text-anchor="middle" style="font-size:12px">pages-publish ⤳</text>
     <text class="node-sub" x="990" y="1597" text-anchor="middle">deploy + verify gate (shared)</text>
   </g>
 
   <!-- PHASE 6: Reporting -->
   <g>
-    <rect x="200" y="1755" width="200" height="60" rx="8" fill="var(--report)"/>
+    <rect x="200" y="1755" width="200" height="60" rx="8" fill="#FFFFFF" stroke="var(--report)" stroke-width="1.5"/>
     <text class="node-title" x="300" y="1779" text-anchor="middle">performance-</text>
     <text class="node-title" x="300" y="1795" text-anchor="middle">reporting</text>
 
-    <rect x="490" y="1755" width="200" height="60" rx="8" fill="var(--report)"/>
+    <rect x="490" y="1755" width="200" height="60" rx="8" fill="#FFFFFF" stroke="var(--report)" stroke-width="1.5"/>
     <text class="node-title" x="590" y="1785" text-anchor="middle">update-portal</text>
 
-    <rect x="780" y="1755" width="200" height="60" rx="8" fill="var(--report)"/>
+    <rect x="780" y="1755" width="200" height="60" rx="8" fill="#FFFFFF" stroke="var(--report)" stroke-width="1.5"/>
     <text class="node-title" x="880" y="1779" text-anchor="middle">meeting-summary</text>
     <text class="node-sub" x="880" y="1797" text-anchor="middle">Slack · Notion · Gmail</text>
   </g>
 
   <!-- PHASE 7: End -->
   <g>
-    <rect x="500" y="1940" width="180" height="50" rx="25" fill="var(--end)"/>
+    <rect x="500" y="1940" width="180" height="50" rx="25" fill="#FFFFFF" stroke="var(--end)" stroke-width="1.5"/>
     <text class="node-title" x="590" y="1962" text-anchor="middle">wrapup</text>
     <text class="node-sub" x="590" y="1978" text-anchor="middle">save to Supabase · push to GitHub</text>
   </g>
